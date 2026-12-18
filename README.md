@@ -2,7 +2,7 @@
 
 An AI-powered Brain Tumor Detection and Classification system built using **MobileNetV2 Transfer Learning**. The application analyzes brain MRI images and classifies them into four categories: **Glioma, Meningioma, Pituitary, and No Tumor**.
 
-The project integrates class-weighted model training, image preprocessing, prediction confidence scores, and **Grad-CAM explainability** through an interactive Streamlit application.
+The project combines class-weighted model training, image preprocessing, prediction confidence scores, and **Grad-CAM explainability** in an interactive Streamlit application.
 
 > ⚠️ **Disclaimer:** This project is intended for educational and research purposes only. It is not a medical diagnostic tool and must not replace professional medical evaluation.
 
@@ -17,7 +17,7 @@ The project integrates class-weighted model training, image preprocessing, predi
 ![MRI Upload](screenshots/02_upload.png)
 
 ### 3. Brain MRI Image
-![MRI Image](screenshots/03_MRIimage.png)
+![MRI Image](screenshots/03_MRI_image.png)
 
 ### 4. Tumor Prediction Result
 ![Prediction Result](screenshots/04_prediction.png)
@@ -32,14 +32,14 @@ The project integrates class-weighted model training, image preprocessing, predi
 
 ## ✨ Key Features
 
-- **Four-class classification:** Glioma, Meningioma, Pituitary, and No Tumor.
+- **Four-Class Classification:** Identifies Glioma, Meningioma, Pituitary, and No Tumor categories.
 - **Transfer Learning:** Uses ImageNet-pretrained MobileNetV2.
-- **Class-weighted training:** Helps address class imbalance during training.
-- **Data augmentation:** Random horizontal flipping, rotation, and zoom.
-- **Prediction confidence:** Displays predicted class and class-wise probabilities.
-- **Grad-CAM Explainability:** Highlights image regions that influence model predictions.
-- **Interactive Streamlit Application:** Upload MRI images and view predictions with visual explanations.
-- **Model Evaluation:** Includes accuracy, precision, recall, F1-score, and confusion matrix.
+- **Class-Weighted Training:** Applies class weights to help address class imbalance.
+- **Data Augmentation:** Uses random horizontal flipping, rotation, and zoom.
+- **Prediction Confidence:** Displays the predicted class and class-wise probability scores.
+- **Grad-CAM Explainability:** Generates heatmaps highlighting image regions that influence model predictions.
+- **Interactive Streamlit Application:** Allows users to upload MRI images and view predictions with visual explanations.
+- **Model Evaluation:** Includes accuracy, precision, recall, F1-score, and a confusion matrix.
 
 ---
 
@@ -62,9 +62,9 @@ The project integrates class-weighted model training, image preprocessing, predi
 
 ## 🧠 Model Architecture
 
-The project uses MobileNetV2 with ImageNet pretrained weights as the base feature extractor.
+The project uses **MobileNetV2**, pretrained on ImageNet, as the base feature extractor. A custom classification head is added to classify MRI images into four categories.
 
-### Architecture
+### Architecture Overview
 
 1. Input MRI image (224 × 224 × 3).
 2. MobileNetV2 feature extraction.
@@ -90,7 +90,7 @@ The project uses MobileNetV2 with ImageNet pretrained weights as the base featur
 | Random Seed | 42 |
 | Class Weighting | Enabled |
 | Early Stopping | Enabled |
-| Learning Rate Reduction | ReduceLROnPlateau |
+| Learning Rate Scheduler | ReduceLROnPlateau |
 | Model Checkpoint | Best validation loss |
 
 ---
@@ -104,7 +104,7 @@ The project uses a Brain Tumor MRI dataset containing four categories:
 - No Tumor
 - Pituitary
 
-**Dataset distribution:**
+### Dataset Distribution
 
 | Dataset | Number of Images |
 |---|---:|
@@ -114,7 +114,7 @@ The project uses a Brain Tumor MRI dataset containing four categories:
 | Independent Testing Images | 1,600 |
 | **Total Unique Images** | **7,200** |
 
-The original training folder was divided into training and validation subsets using an 80:20 split. The independent testing folder was used for final model evaluation.
+The original training folder was divided into training and validation subsets using an 80:20 split. The independent testing folder was kept separate and used for final model evaluation.
 
 ### Dataset Source
 
@@ -122,13 +122,13 @@ The dataset was obtained from Kaggle:
 
 [Brain Tumor MRI Dataset – Kaggle](https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset)
 
-The dataset is not included in this GitHub repository. Please download it from Kaggle and organise it according to the folder structure expected by the preprocessing scripts.
+The dataset is not included in this GitHub repository. Download it from Kaggle and organize the folders according to the structure expected by the preprocessing scripts.
 
 ---
 
 ## 📈 Model Performance
 
-The trained model was evaluated using an independent test dataset containing 1,600 MRI images.
+The trained model was evaluated using an independent test dataset containing **1,600 MRI images**.
 
 ### Overall Results
 
@@ -140,7 +140,7 @@ The trained model was evaluated using an independent test dataset containing 1,6
 | Correct Predictions | 1,431 |
 | Incorrect Predictions | 169 |
 
-### Class-wise Performance
+### Class-Wise Performance
 
 | Tumor Category | Precision | Recall | F1-Score |
 |---|---:|---:|---:|
@@ -149,7 +149,9 @@ The trained model was evaluated using an independent test dataset containing 1,6
 | No Tumor | 89.16% | 98.75% | 93.71% |
 | Pituitary | 87.89% | 99.75% | 93.44% |
 
-These results represent performance on the independent test dataset and should not be interpreted as clinical diagnostic accuracy.
+These results represent performance on the independent test dataset and should not be interpreted as clinical diagnostic accuracy. Performance may vary depending on image quality, dataset characteristics, and differences between training images and real-world MRI images.
+
+### Evaluation
 
 To reproduce the evaluation, run:
 
@@ -159,15 +161,15 @@ python src/evaluate.py
 
 ---
 
-## 🔍 How Grad-CAM Works
+## 🔍 Grad-CAM Explainability
 
 Grad-CAM (Gradient-weighted Class Activation Mapping) is used to provide visual explanations of model predictions.
 
-It identifies image regions that contribute to the predicted class by using gradients from the final convolutional feature map.
+It uses gradients flowing into the final convolutional feature map to identify image regions that contribute to the predicted class.
 
-The resulting heatmap is overlaid on the original MRI image to help visualise which regions influenced the prediction.
+The generated heatmap is overlaid on the original MRI image to visualize which regions influenced the model's prediction.
 
-**Note:** Grad-CAM visualisations explain model behaviour; they do not establish the presence or absence of a medical condition.
+**Note:** Grad-CAM visualizations explain aspects of model behaviour. They do not establish the presence or absence of a medical condition.
 
 ---
 
@@ -192,7 +194,7 @@ Brain-Tumor-Detection-Using-Deep-Learning/
 └── screenshots/
     ├── 01_homepage.png
     ├── 02_upload.png
-    ├── 03_MRI image.png
+    ├── 03_MRI_image.png
     ├── 04_prediction.png
     ├── 05_gradcam.png
     └── 06_overall.png
@@ -202,7 +204,7 @@ Brain-Tumor-Detection-Using-Deep-Learning/
 
 ## 🚀 Installation and Execution
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/surabhikorada363-lang/Brain-Tumor-Detection-Using-Deep-Learning.git
@@ -210,7 +212,7 @@ git clone https://github.com/surabhikorada363-lang/Brain-Tumor-Detection-Using-D
 cd Brain-Tumor-Detection-Using-Deep-Learning
 ```
 
-### 2. Create a virtual environment
+### 2. Create a Virtual Environment
 
 ```bash
 python -m venv venv
@@ -228,13 +230,13 @@ For macOS/Linux:
 source venv/bin/activate
 ```
 
-### 3. Install dependencies
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Add the trained model
+### 4. Add the Trained Model
 
 The trained model file is:
 
@@ -244,9 +246,9 @@ brain_tumor_model_class_weighted.keras
 
 Place the model in the project root directory, alongside `app.py`, if that is the path configured in the application.
 
-**Model availability:** The trained model is not currently included in this public repository. You must obtain the model file separately before running the application. A model download link can be added here once it is hosted.
+**Model Availability:** The trained model is not currently included in this public repository. It must be obtained separately before running the application. A model download link can be added here once the model is hosted.
 
-### 5. Run the Streamlit application
+### 5. Run the Streamlit Application
 
 ```bash
 python -m streamlit run app.py
@@ -262,33 +264,35 @@ http://localhost:8501
 
 ## ⚙️ Training and Evaluation
 
-To train the model using the downloaded dataset:
+Run the following commands from the project root directory.
+
+### Train the Model
 
 ```bash
 python src/train.py
 ```
 
-To evaluate the trained model:
+### Evaluate the Model
 
 ```bash
 python src/evaluate.py
 ```
 
-To perform single-image prediction:
+### Perform Single-Image Prediction
 
 ```bash
 python src/predict.py
 ```
 
-Run these commands from the project root directory. Ensure that the dataset and trained model paths match the configuration in the source files.
+Ensure that the dataset and trained model paths match the configuration in the source files before executing these commands.
 
 ---
 
 ## 🔮 Future Improvements
 
-- Experiment with EfficientNet and ResNet architectures.
-- Improve model performance through additional training and fine-tuning.
-- Explore tumor segmentation.
+- Experiment with advanced architectures such as EfficientNet and ResNet.
+- Improve model performance through further training and fine-tuning.
+- Explore brain tumor segmentation.
 - Enhance explainability and model evaluation.
 - Deploy the application using Streamlit Community Cloud or Hugging Face Spaces.
 
@@ -298,9 +302,9 @@ Run these commands from the project root directory. Ensure that the dataset and 
 
 **Surabhi Korada**
 
-- GitHub: [surabhikorada363-lang](https://github.com/surabhikorada363-lang)
-- LinkedIn: [Surabhi Korada](https://www.linkedin.com/in/surabhi-korada/)
-- Email: surabhikorada363@gmail.com
+- **GitHub:** [surabhikorada363-lang](https://github.com/surabhikorada363-lang)
+- **LinkedIn:** [Surabhi Korada](https://www.linkedin.com/in/surabhi-korada/)
+- **Email:** surabhikorada363@gmail.com
 
 ---
 
